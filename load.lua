@@ -126,11 +126,7 @@ function load_parts()
 							end
 						end
 					end
-					if parts.bmzDetailOptions == 1 then
-						skin.bmzDetailOptions = 1
-						skin.bmzDetailOptionsNumbers = parts.bmzDetailOptionsNumbers == true
-						skin.bmzDetailOptionsClose = parts.bmzDetailOptionsClose == true
-					end
+					if parts.bmzDetailMenu then skin.bmzDetailMenu = parts.bmzDetailMenu end
 					append_all(skin.property, parts.property)
 					append_all(skin.filepath, parts.filepath)
 					append_all(skin.offset, parts.offset)
@@ -184,16 +180,6 @@ function load_parts()
 		load_log:close()
 	end
 		
-	-- Replace only this skin's legacy E2 destinations after successful loading.
-	if skin.bmzDetailOptions == 1 then
-		local destinations = {}
-		for _, destination in ipairs(skin.destination) do
-			if not destination.bmzLegacyAssist then
-				table.insert(destinations, destination)
-			end
-		end
-		skin.destination = destinations
-	end
 	-- Keep the original callbacks running: some update values used by other destinations.
 	-- If the optional part fails or is disabled, leave both legacy panels untouched.
 	if skin.bmzBattleInfo then
