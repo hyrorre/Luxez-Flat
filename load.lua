@@ -101,6 +101,7 @@ function load_parts()
 	skin.customTimers = {}
 
 	skin.destination = {}
+	local v1_destinations = {}
 	
 	do
 		local f = io.open("skin/" .. folder_name .. "/select_skinparts/enable.txt", "r")
@@ -126,7 +127,16 @@ function load_parts()
 							end
 						end
 					end
-					if parts.bmzDetailMenu then skin.bmzDetailMenu = parts.bmzDetailMenu end
+					if parts.bmzDetailMenu then
+						skin.bmzDetailMenu = parts.bmzDetailMenu
+					elseif parts.bmzDetailOptions == 1 and parts.bmzDetailOptionsNumbers == true then
+						skin.bmzDetailOptions = 1
+						skin.bmzDetailOptionsNumbers = true
+						skin.bmzDetailOptionsClose = parts.bmzDetailOptionsClose == true
+						for _, destination in pairs(parts.destination or {}) do
+							v1_destinations[destination] = true
+						end
+					end
 					append_all(skin.property, parts.property)
 					append_all(skin.filepath, parts.filepath)
 					append_all(skin.offset, parts.offset)
@@ -180,6 +190,16 @@ function load_parts()
 		load_log:close()
 	end
 		
+	if skin.bmzDetailOptions == 1 then
+		local destinations = {}
+		for _, destination in ipairs(skin.destination) do
+			if (skin.bmzDetailMenu and not v1_destinations[destination])
+					or (not skin.bmzDetailMenu and not destination.bmzLegacyAssist) then
+				table.insert(destinations, destination)
+			end
+		end
+		skin.destination = destinations
+	end
 	-- Keep the original callbacks running: some update values used by other destinations.
 	-- If the optional part fails or is disabled, leave both legacy panels untouched.
 	if skin.bmzBattleInfo then
