@@ -1,5 +1,5 @@
 info face="Mgen+ 1m medium" size=30 bold=0 italic=0 charset="" unicode=0 stretchH=100 smooth=1 aa=1 padding=16,16,16,16 spacing=-32,-32
-common lineHeight=46 base=33 scaleW=2048 scaleH=2048 pages=8 packed=0
+common lineHeight=46 base=33 scaleW=2048 scaleH=2048 pages=7 packed=0
 page id=0 file="songlist1.png"
 page id=1 file="songlist2.png"
 page id=2 file="songlist3.png"
@@ -7,7 +7,6 @@ page id=3 file="songlist4.png"
 page id=4 file="songlist5.png"
 page id=5 file="songlist6.png"
 page id=6 file="songlist7.png"
-page id=7 file="songlistAppend1.png"
 chars count=7040
 char id=10      x=0    y=0    width=0    height=0    xoffset=-16  yoffset=0    xadvance=0    page=0    chnl=0 
 char id=32      x=0    y=0    width=0    height=0    xoffset=-16  yoffset=0    xadvance=15   page=0    chnl=0 
@@ -7048,5 +7047,5 @@ char id=65438   x=751  y=99   width=43   height=41   xoffset=-16  yoffset=-9   x
 char id=65439   x=414  y=99   width=42   height=42   xoffset=-16  yoffset=-9   xadvance=15   page=6    chnl=0 
 char id=65506   x=636  y=99   width=55   height=42   xoffset=-13  yoffset=3    xadvance=30   page=6    chnl=0 
 char id=65507   x=1696 y=99   width=56   height=35   xoffset=-13  yoffset=-8   xadvance=30   page=6    chnl=0 
-char id=10017   x=0    y=0    width=58   height=60   xoffset=-14  yoffset=-8   xadvance=30   page=7    chnl=0 
+char id=10017   x=0    y=1900 width=58   height=60   xoffset=-14  yoffset=-8   xadvance=30   page=6    chnl=0 
 kernings count=0

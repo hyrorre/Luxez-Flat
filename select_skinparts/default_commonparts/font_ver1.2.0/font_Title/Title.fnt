@@ -1,5 +1,5 @@
 info face="Mgen+ 1m medium" size=72 bold=0 italic=0 charset="" unicode=0 stretchH=100 smooth=1 aa=1 padding=16,16,16,16 spacing=-32,-32
-common lineHeight=108 base=78 scaleW=2048 scaleH=2048 pages=18 packed=0
+common lineHeight=108 base=78 scaleW=2048 scaleH=2048 pages=17 packed=0
 page id=0 file="Title1.png"
 page id=1 file="Title2.png"
 page id=2 file="Title3.png"
@@ -17,7 +17,6 @@ page id=13 file="Title14.png"
 page id=14 file="Title15.png"
 page id=15 file="Title16.png"
 page id=16 file="Title17.png"
-page id=17 file="TitleAppend1.png"
 chars count=7040
 char id=13      x=0    y=0    width=0    height=0    xoffset=-16  yoffset=0    xadvance=0    page=0    chnl=0 
 char id=32      x=0    y=0    width=0    height=0    xoffset=-16  yoffset=0    xadvance=36   page=0    chnl=0 
@@ -7058,5 +7057,5 @@ char id=65430   x=189  y=348  width=60   height=84   xoffset=-12  yoffset=10   x
 char id=65435   x=249  y=348  width=62   height=84   xoffset=-13  yoffset=10   xadvance=36   page=16   chnl=0 
 char id=65437   x=721  y=0    width=62   height=88   xoffset=-12  yoffset=8    xadvance=36   page=16   chnl=0 
 char id=65509   x=971  y=177  width=82   height=85   xoffset=-5   yoffset=9    xadvance=72   page=16   chnl=0 
-char id=10017   x=0    y=0    width=100  height=100  xoffset=-14  yoffset=1    xadvance=72   page=17   chnl=0 
+char id=10017   x=0    y=1900 width=100  height=100  xoffset=-14  yoffset=1    xadvance=72   page=16   chnl=0 
 kernings count=0

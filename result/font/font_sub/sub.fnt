@@ -1,12 +1,11 @@
 info face="Mgen+ 1m medium" size=26 bold=0 italic=0 charset="" unicode=0 stretchH=100 smooth=1 aa=1 padding=16,16,16,16 spacing=-32,-32
-common lineHeight=39 base=28 scaleW=2048 scaleH=2048 pages=7 packed=0
+common lineHeight=39 base=28 scaleW=2048 scaleH=2048 pages=6 packed=0
 page id=0 file="sub1.png"
 page id=1 file="sub2.png"
 page id=2 file="sub3.png"
 page id=3 file="sub4.png"
 page id=4 file="sub5.png"
 page id=5 file="sub6.png"
-page id=6 file="subAppend1.png"
 chars count=7039
 char id=10      x=0    y=0    width=0    height=0    xoffset=-16  yoffset=0    xadvance=0    page=0    chnl=0 
 char id=32      x=0    y=0    width=0    height=0    xoffset=-16  yoffset=0    xadvance=13   page=0    chnl=0 
@@ -7047,5 +7046,5 @@ char id=65438   x=1970 y=700  width=42   height=40   xoffset=-16  yoffset=-11  x
 char id=65506   x=1918 y=700  width=52   height=41   xoffset=-13  yoffset=0    xadvance=26   page=5    chnl=0 
 char id=65507   x=748  y=746  width=52   height=35   xoffset=-13  yoffset=-10  xadvance=26   page=5    chnl=0 
 char id=65509   x=529  y=548  width=50   height=51   xoffset=-12  yoffset=-7   xadvance=26   page=5    chnl=0 
-char id=10017   x=0    y=0    width=54   height=55   xoffset=-14  yoffset=-9   xadvance=26   page=6    chnl=0 
+char id=10017   x=0    y=1900 width=54   height=55   xoffset=-14  yoffset=-9   xadvance=26   page=5    chnl=0 
 kernings count=0

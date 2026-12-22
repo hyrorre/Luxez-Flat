@@ -1854,6 +1854,46 @@ local function main()
 		
 	end
 
+	-- Scoring information below INFOMATION, drawn before the shutter.
+	local info_x = 1920 - 557 - frame_position.x + 35 - result_r + 18
+	local top_y = frame_position.y + 96
+	local function make_layout_condition(has_display, has_details)
+		return function()
+			return (main_state.text(1011) ~= main_state.text(1012)) == has_display
+				and (main_state.text(1013) ~= main_state.text(1011)) == has_details
+		end
+	end
+	for layout = 0, 3 do
+		local has_display = layout % 2 == 1
+		local has_details = layout >= 2
+		local draw_layout = make_layout_condition(has_display, has_details)
+		local rows = {{key = "primary", label = "Primary Rule : ", ref = 1011}}
+		if has_display then
+			table.insert(rows, {key = "display", label = "Display Rule : ", ref = 1012, red = true})
+		end
+		if has_details then
+			table.insert(rows, {key = "details", ref = 1015, red = true})
+		end
+		table.insert(rows, {key = "version", ref = 1010})
+		for index, row in ipairs(rows) do
+			local suffix = tostring(layout) .. "_" .. row.key
+			local y = top_y - (index - 1) * 29 - (row.key == "version" and 16 or 0)
+			local r, g, b = 255, 255, 255
+			if row.red then
+				g, b = 165, 165
+			end
+			local value_x = info_x
+			if row.label then
+				local label_id = "scoring_info_label_" .. suffix
+				table.insert(skin.text, {id = label_id, font = "font_sub", size = 26, align = 0, constantText = row.label, overflow = 1})
+				table.insert(skin.destination, {id = label_id, draw = draw_layout, dst = {{time = 0, x = info_x, y = y, w = 175, h = 29, r = r, g = g, b = b}}})
+				value_x = info_x + 175
+			end
+			local value_id = "scoring_info_value_" .. suffix
+			table.insert(skin.text, {id = value_id, font = "font_sub", size = 26, align = 0, ref = row.ref, overflow = 1})
+			table.insert(skin.destination, {id = value_id, draw = draw_layout, dst = {{time = 0, x = value_x, y = y, w = (row.label and 239 or 414), h = 29, r = r, g = g, b = b}}})
+		end
+	end
 	-- シャッター稼働時間
 	shutter_timer = 700
 	
