@@ -75,7 +75,7 @@ local function load()
 		
 		{id = "default_info_genre",		filter = 1, timer = 11, loop = 300, op = {192},	dst = {{time = 0, x = 1040, y = 777, w = 724+20, h = 24, acc = 2, a = 0},{time = 300, x = 1080, a = 255}}},
 		{id = "default_info_genre",		filter = 1, timer = 11, loop = 300, op = {193},	dst = {{time = 0, x = 1040, y = 777, w = 724+20, h = 24, acc = 2, a = 0},{time = 300, x = 1080, a = 255}}},
-		{id = "default_info_title",		filter = 1, timer = 11, loop = 300,				dst = {{time = 0, x = 1120, y = 690, w = 724+20, h = 72, acc = 2, a = 0},{time = 300, x = 1080, a = 255}}},
+		{id = "default_info_title",		filter = 1, timer = 11, loop = 300, op = {-3},				dst = {{time = 0, x = 1120, y = 690, w = 724+20, h = 72, acc = 2, a = 0},{time = 300, x = 1080, a = 255}}},
 		{id = "random_select",			filter = 1, timer = 11, loop = 300,	op = {1030},	dst = {{time = 0, x = 1120, y = 690, w = 724+20, h = 72, acc = 2, a = 0},{time = 300, x = 1080, a = 255}}},
 		{id = "default_info_artist",	filter = 1, timer = 11, loop = 300,				dst = {{time = 0, x = 1080, y = 690, w = 724+20, h = 24, acc = 2, a = 0},{time = 300, y = 660, a = 255}}},
 		{id = "random_select_2",		filter = 1, timer = 11, loop = 300,	op = {1030},	dst = {{time = 0, x = 1080, y = 690, w = 724+20, h = 24, acc = 2, a = 0},{time = 300, y = 660, a = 255}}},
@@ -147,6 +147,13 @@ local function load()
 	}
 	append_all(parts.destination, dst_info)
 	
+	-- Primary scoring rule and application version
+	table.insert(parts.text, {id = "select_scoring_primary_label", font = "font_sub", size = 26, align = 0, constantText = "Primary Rule : ", overflow = 1})
+	table.insert(parts.text, {id = "select_scoring_primary", font = "font_sub", size = 26, align = 0, ref = 1011, overflow = 1})
+	table.insert(parts.text, {id = "select_scoring_version", font = "font_sub", size = 26, align = 0, ref = 1010, overflow = 1})
+	table.insert(parts.destination, {id = "select_scoring_primary_label", dst = {{x = 8 + 8, y = 112 - 8, w = 175, h = 30}}})
+	table.insert(parts.destination, {id = "select_scoring_primary", dst = {{x = 183 + 8, y = 112 - 8, w = 600, h = 30}}})
+	table.insert(parts.destination, {id = "select_scoring_version", dst = {{x = 8 + 8, y = 80 - 8, w = 600, h = 30}}})
 	return parts	
 end
 
