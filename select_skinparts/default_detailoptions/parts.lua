@@ -28,7 +28,7 @@ local function load()
 	local function sprite(name, x, y, w, h, source)
 		table.insert(parts.image, {id = id(name), src = id(source or "art"), x = x, y = y, w = w, h = h})
 	end
-	local categories = {0, 0, 1, 0, 2, 4, 3, 0}
+	local categories = {0, 0, 1, 0, 2, 4, 3, 0, 1}
 	local function cards(name, y, w, h)
 		local images = {}
 		for index = 0, 4 do sprite(name .. index, index * 260, y, w, h) end
@@ -77,7 +77,7 @@ local function load()
 		layer("rim", 9, 180, 258, 550, {bind = "category", when = {"selected"}}),
 		layer("label", 138, 198, 234, 32, {bind = "label"}),
 		layer("caption", 138, 702, 234, 18, {bind = "caption", categories = {1, 3, 7}, color = {76, 242, 254}}),
-		layer("caption", 138, 702, 234, 18, {bind = "caption", categories = {2}, color = {76, 254, 97}}),
+		layer("caption", 138, 702, 234, 18, {bind = "caption", categories = {2, 8}, color = {76, 254, 97}}),
 		layer("caption", 138, 702, 234, 18, {bind = "caption", categories = {4}, color = {254, 177, 76}}),
 		layer("caption", 138, 702, 234, 18, {bind = "caption", categories = {6}, color = {254, 75, 75}}),
 		layer("caption", 138, 702, 234, 18, {bind = "caption", categories = {5}, color = {176, 75, 254}}),
